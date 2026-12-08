@@ -2,9 +2,9 @@
     "name": "create-mordoc-app",
     "repository": {
         "type": "git",
-        "url": "https://github.com/shiva-varanasi/create-mordoc-app.git"
+        "url": "git+https://github.com/getmordoc/create-mordoc-app.git"
     },
-    "version": "1.3.1",
+    "version": "1.4.0",
     "description": "Create Mordoc documentation sites with one command",
     "bin": {
         "create-mordoc-app": "./bin/create.js"
