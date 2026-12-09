@@ -4,7 +4,7 @@
         "type": "git",
         "url": "git+https://github.com/getmordoc/create-mordoc-app.git"
     },
-    "version": "1.4.0",
+    "version": "1.5.0",
     "description": "Create Mordoc documentation sites with one command",
     "bin": {
         "create-mordoc-app": "./bin/create.js"
