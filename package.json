@@ -13,9 +13,17 @@
         "bin",
         "template"
     ],
+    "scripts": {
+        "test:create": "node --test \"test/create/**/*.test.ts\"",
+        "test:e2e": "playwright test",
+        "test": "npm run test:create && npm run test:e2e"
+    },
     "author": "The Mordoc Authors",
     "license": "MIT",
     "engines": {
         "node": ">=24"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.66.1"
     }
 }

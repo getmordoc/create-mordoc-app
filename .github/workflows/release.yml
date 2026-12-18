@@ -27,12 +27,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # The site the check creates can't read the token.
+          # The site the tests create can't read the token.
           persist-credentials: false
-      # No npm cache: the repository has no package-lock.json.
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+          cache: npm
           registry-url: https://registry.npmjs.org
 
       - name: Read the version
@@ -52,17 +52,11 @@ jobs:
             exit 1
           fi
 
-      # The package has no tests: the check creates and builds a site from the
-      # packed file, which holds only the files npm publishes.
-      - name: Create and build a site with the packed package
-        run: |
-          CHECK_DIR="$RUNNER_TEMP/check"
-          mkdir -p "$CHECK_DIR"
-          PACKED=$(npm pack --pack-destination "$CHECK_DIR" | tail -n 1)
-          cd "$CHECK_DIR"
-          npm exec --yes --package="./$PACKED" -- create-mordoc-app my-docs
-          cd my-docs
-          npm run build
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Creates a site from the packed package, as a user gets it, builds it
+      # and opens its pages in a browser.
+      - run: npm test
 
       - run: npm publish
 
@@ -84,6 +78,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$BRANCH"
-          git add package.json
+          git add package.json package-lock.json
           git commit -m "Raise the version to $NEXT"
           git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "$BRANCH"
